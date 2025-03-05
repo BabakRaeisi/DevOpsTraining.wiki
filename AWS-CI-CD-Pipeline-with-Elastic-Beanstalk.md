@@ -18,7 +18,7 @@ Unlike webhook-based triggers, this pipeline uses **AWS CodeStar Connections** i
 ## 🚀 Implementation Steps
 ### 1️⃣ Create an Elastic Beanstalk Application
 - Navigate to **AWS Elastic Beanstalk**.
-- Create an application named `My-NodeJS-app`.
+- Create an application named `[My-NodeJS-App](https://github.com/BabakRaeisi/My-NodeJS-app)`.
 - Create three environments:
   - **Test Environment** (`test-env`)
   - **Deployment Environment** (`deployment-env`)
