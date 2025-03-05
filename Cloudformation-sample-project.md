@@ -4,7 +4,7 @@
 
 This page documents a **CloudFormation-based infrastructure deployment** that automates the provisioning of an **Elastic Load Balancer (ELB)**, an **Auto Scaling Group (ASG)**, and two **Ubuntu EC2 instances** running Apache2.
 
-the YAML file is in Cloudformation folder in this repo
+_the YAML file is in Cloudformation folder in this repo._
 
 ## 🔹 Key Components
 
