@@ -18,9 +18,9 @@ This documentation outlines the **manual Lift and Shift** migration strategy imp
 - **Route 53:** Configured to map domain names to the deployed infrastructure.
 
 ## 🚀 Manual Setup Process
-
+#(Note : for this setup I used some commands that exist in this [Repo](https://github.com/hkhcoder/vprofile-project) for the lift and shift but I had to check if the commands have been executed correctly on each EC2 instance . Also I used different type of AMI for each instance ) 
 ### 1️⃣ Launch EC2 Instances
-- Used **CentOS 9 AMI** for all instances.
+
 - Configured **key pairs** for SSH access.
 - Launched **RabbitMQ**, **Memcached**, database, and application instances.
 - Distributed instances across **multiple Availability Zones** for high availability.
