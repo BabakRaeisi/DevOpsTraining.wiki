@@ -8,10 +8,12 @@ AWS-CloudFormation - Automating infrastructure with CloudFormation.
 
 AWS-CLI - Command-line interactions with AWS services.
 
-Lift-and-Shift - Migration strategies from on-prem to the cloud.### 
+Lift-and-Shift - Migration strategies from on-prem to the cloud.
 
 
-Each folder contains detailed markdown pages documenting my training progress, insights, and hands-on implementations.
+
+I will add new pages to this Wiki as I go.
+Each folder contains detailed markdown pages documenting my training progress, insights, and hands-on implementations. 
 
 ### 📌 Why This Wiki?
 
