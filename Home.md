@@ -1,6 +1,6 @@
 ### #Welcome to My Training Wiki
 
-This repository serves as a structured knowledge base for my learning journey in AWS, DevOps, Cloud Computing, Game Development, and more. Each folder in this repository corresponds to a dedicated training topic I have explored, containing step-by-step guides, reference materials, and project documentation.
+This repository serves as a structured knowledge base for my learning journey in AWS, Azure, DevOps, Cloud Computing and more. Each folder in this repository corresponds to a dedicated training topic I have explored, containing step-by-step guides, reference materials, and project documentation.
 
 ### 📂 Repository Structure:
 
