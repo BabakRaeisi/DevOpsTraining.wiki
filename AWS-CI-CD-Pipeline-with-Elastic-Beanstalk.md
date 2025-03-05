@@ -1,4 +1,4 @@
-
+# AWS CI/CD Pipeline with Elastic Beanstalk
 
 ## Overview
 This page documents the implementation of a **CI/CD pipeline** using **AWS CodePipeline** and **Elastic Beanstalk** for automated deployment of the **My-NodeJS-app** project hosted on GitHub. The pipeline consists of three environments: **Test, Deployment, and DeployToProduction**, where the final production deployment requires **manual approval**.
@@ -37,10 +37,12 @@ Unlike webhook-based triggers, this pipeline uses **AWS CodeStar Connections** i
 - Add a deployment stage to **Elastic Beanstalk**.
 - Select **test-env** as the deployment target.
 - Modify CSS background color for test environment (e.g., different from production).
+- **Ensure the test environment is running the updated source from the repository** by checking the application URL.
 
 ### 5️⃣ Deploy to Deployment Environment
 - If the test deployment succeeds, the pipeline automatically proceeds to **deployment-env**.
 - This serves as a staging area before the final production deployment.
+- **Verify that the deployment environment is correctly running the test version before approving production deployment.**
 
 ### 6️⃣ Add a Manual Approval Step
 - Before deploying to production, insert a **manual approval action group**.
@@ -49,6 +51,7 @@ Unlike webhook-based triggers, this pipeline uses **AWS CodeStar Connections** i
 ### 7️⃣ Deploy to Production
 - Once approved, the pipeline proceeds to deploy the app to **prod-env**.
 - The production environment maintains the **final version** with the intended styling.
+- **Confirm the production environment is running the correct deployment by checking the application address.**
 
 ## 🎯 Testing & Verification
 - Commit code changes to GitHub → **AWS CodeStar Connections** detects changes immediately.
@@ -56,7 +59,7 @@ Unlike webhook-based triggers, this pipeline uses **AWS CodeStar Connections** i
 - Check the **test environment** to confirm changes.
 - Validate the **deployment environment** before manual approval.
 - Approve manually in **CodePipeline** for production deployment.
-- Verify the final deployment in **prod-env**.
+- Verify the final deployment in **prod-env** by ensuring it serves the correct application version.
 
 ## 📌 Next Steps
 - Automate **testing** before approval.
