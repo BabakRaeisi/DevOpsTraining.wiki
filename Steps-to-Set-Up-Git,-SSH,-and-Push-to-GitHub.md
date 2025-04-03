@@ -123,14 +123,3 @@ If you made changes on another PC and want to **sync your local repo**, run:
 git pull origin master
 ```
 
----
-
-## **📖 How to Add This to Your GitHub Wiki**
-1. Go to your repository on **GitHub**.
-2. Click the **Wiki** tab.
-3. Click **"Create the first page"**.
-4. Give it a title like **"Git & SSH Setup Guide"**.
-5. Copy & paste these steps into the editor.
-6. Click **Save Page**.
-
----
