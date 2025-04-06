@@ -1,4 +1,3 @@
-
 Objective: In this guide, we will explain how to manually set up an Elastic Beanstalk environment, configure an RDS instance, and create necessary tables for your web application. We will also walk through the steps for connecting the Elastic Beanstalk application with the RDS instance to make sure everything is integrated for smooth operations.
 
 Step 1: Setting Up Elastic Beanstalk (EB)
@@ -156,3 +155,5 @@ Try registering a user or performing any database-related operation to ensure ev
 
 Conclusion:
 You have successfully set up an Elastic Beanstalk environment, created an RDS instance, connected them, and created the necessary tables. The system is now running with a fully integrated web application that interacts with the database, and all resources are configured to scale automatically using Elastic Load Balancer (ELB) and Auto Scaling.
+
+This guide covers the essential steps to manually set up the necessary resources and connect them for a functioning web application. You can now monitor the performance and scale your application based on the incoming traffic and database usage.
