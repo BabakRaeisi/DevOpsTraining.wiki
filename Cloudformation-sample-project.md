@@ -1,89 +1,157 @@
-# AWS CloudFormation: Auto Scaling & ELB Setup
+AWS Elastic Beanstalk & RDS Manual Setup
+Overview
+This guide documents the manual setup of Elastic Beanstalk and RDS for deploying a web application with database connectivity. The steps include setting up Elastic Beanstalk, configuring RDS (Relational Database Service), and linking the two components to create a fully functional web application.
 
-## Overview
+🔹 Key Components
+Elastic Beanstalk (EB): A Platform-as-a-Service (PaaS) offering to deploy and manage web applications.
 
-This page documents a **CloudFormation-based infrastructure deployment** that automates the provisioning of an **Elastic Load Balancer (ELB)**, an **Auto Scaling Group (ASG)**, and two **Ubuntu EC2 instances** running Apache2.
+Amazon RDS: Managed relational database service for storing application data.
 
-_the YAML file is in Cloudformation folder in this repo._
+Elastic Load Balancer (ELB): Automatically distributes incoming traffic to healthy EC2 instances.
 
-## 🔹 Key Components
+Auto Scaling: Automatically adjusts the number of EC2 instances based on traffic.
 
-- **Elastic Load Balancer (ELB):** Distributes traffic across EC2 instances.
-- **Auto Scaling Group (ASG):** Ensures high availability and scalability.
-- **Launch Template:** Defines the EC2 instance configuration.
-- **Security Groups:** Controls access between services.
-- **Target Group:** Routes traffic to healthy instances.
-- **User Data Script:** Automatically installs and starts Apache2.
+MySQL Database: Used as the backend for storing user data.
 
-## 🚀 Deployment Steps
+Environment Variables: Configurations to connect Elastic Beanstalk with the RDS instance.
 
-### 1️⃣ Retrieve Ubuntu 22.04 AMI ID
+🚀 Setup Steps
+1️⃣ Setting Up Elastic Beanstalk Environment
+Login to AWS Management Console
 
-Run the following AWS CLI command to get the latest AMI ID:
+Go to the [AWS Management Console](https://aws.amazon.com/console/) and log in.
 
-```sh
-aws ec2 describe-images \
---owners 099720109477 \
---filters "Name=name,Values=ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*" \
---query "sort_by(Images, &CreationDate)[-1].ImageId" \
---output text --region <your-region>
-```
+Create a New Elastic Beanstalk Application
 
-Replace `<your-region>` with your AWS region.
+Search for Elastic Beanstalk in the AWS Management Console.
 
-### 2️⃣ Identify Your VPC & Subnets
+Click on Create New Application and provide a name (e.g., WebApp).
 
-Retrieve your **VPC ID**:
+Select the platform (e.g., Java if your application is Java-based).
 
-```sh
-aws ec2 describe-vpcs --query "Vpcs[*].VpcId" --output table --region <your-region>
-```
+Upload the WAR file of your application.
 
-Retrieve your **Subnet IDs**:
+Create Elastic Beanstalk Environment
 
-```sh
-aws ec2 describe-subnets --query "Subnets[*].{SubnetId:SubnetId,AZ:AvailabilityZone}" --output table --region <your-region>
-```
+Choose Web Server Environment for the tier.
 
-Use two **public subnets** for the ELB.
+Configure the environment settings like Instance Type and VPC.
 
-### 3️⃣ Modify `autoscale-elb-template.yaml`
+Elastic Beanstalk automatically creates an Elastic Load Balancer (ELB) and Auto Scaling.
 
-Replace placeholders with your **AMI ID, VPC ID, and Subnet IDs** in the YAML file.
+Deploy the Application
 
-### 4️⃣ Deploy CloudFormation Stack
+After setting the configuration, click Create Environment.
 
-```sh
-aws cloudformation create-stack --stack-name MyELBWebStack \
---template-body file://autoscale-elb-template.yaml \
---capabilities CAPABILITY_NAMED_IAM
-```
+Wait for the environment to be created and deployed.
 
-### 5️⃣ Monitor Stack Deployment
+2️⃣ Setting Up Amazon RDS (Relational Database Service)
+Create a New RDS Instance
 
-Check the deployment status:
+Go to RDS in the AWS Management Console.
 
-```sh
-aws cloudformation describe-stacks --stack-name MyELBWebStack --query "Stacks[0].StackStatus"
-```
+Click on Create Database and choose the database engine (e.g., MySQL).
 
-### 6️⃣ Retrieve Load Balancer DNS
+Configure the DB instance size, Master username, and Password.
 
-- Go to **EC2 → Load Balancers** in AWS Console.
-- Copy the **DNS name** of the ELB.
-- Paste it in a browser to verify Apache2 is running.
+In the Additional Configuration, set the Database Name (e.g., sample).
 
-## 📌 Cleanup
+Launch the RDS instance and note down the Endpoint.
 
+Configure Security Groups for RDS
+
+Ensure that your RDS instance’s security group allows inbound traffic from Elastic Beanstalk’s security group.
+
+Modify the security group to allow inbound traffic on port 3306 (MySQL default port).
+
+3️⃣ Connecting Elastic Beanstalk to RDS
+Retrieve RDS Endpoint
+
+From the RDS dashboard, find your RDS instance endpoint (e.g., database-1.cbue6imwcnit.us-east-2.rds.amazonaws.com).
+
+Configure Elastic Beanstalk Environment Variables
+
+Go to the Elastic Beanstalk dashboard.
+
+Under Configuration, select Software.
+
+Add environment properties for connecting to the RDS instance:
+
+DB_HOST: <RDS Endpoint>
+
+DB_PORT: 3306
+
+DB_USERNAME: <Your RDS Master Username>
+
+DB_PASSWORD: <Your RDS Master Password>
+
+DB_NAME: sample
+
+Redeploy the Application
+
+Redeploy your application on Elastic Beanstalk to ensure the environment variables are in effect.
+
+4️⃣ Creating Tables in the Database
+Access MySQL via RDS
+
+Use a MySQL client (like MySQL Workbench) to connect to the RDS instance using the RDS endpoint, username, password, and port 3306.
+
+Example command to connect:
+
+bash
+Copy
+mysql -h database-1.cbue6imwcnit.us-east-2.rds.amazonaws.com -u admin -p
+Create Database and Tables
+
+If not already created, run the following SQL commands:
+
+sql
+Copy
+CREATE DATABASE sample;
+USE sample;
+Create the necessary tables, for example, a USER table:
+
+sql
+Copy
+CREATE TABLE USER (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    email VARCHAR(100),
+    username VARCHAR(50) UNIQUE,
+    password VARCHAR(100),
+    regdate DATE
+);
+Verify Table Creation
+
+To verify, you can run:
+
+sql
+Copy
+SHOW TABLES;
+5️⃣ Testing the Connection
+Test Database Connectivity from Elastic Beanstalk
+
+Deploy the application and check the database integration by testing features like registration or login which interact with the database.
+
+Verify the Web Application
+
+Once deployed, you can access your application URL (e.g., http://mywebapp.elasticbeanstalk.com).
+
+Test if users can register and login, ensuring that data is being stored in the RDS database.
+
+📌 Cleanup
 To delete the infrastructure and avoid unnecessary charges:
 
-```sh
-aws cloudformation delete-stack --stack-name MyELBWebStack
-```
+Delete RDS Instance
+Go to RDS in the AWS Console.
 
-##
+Select your RDS instance and click Delete.
 
----
+Delete Elastic Beanstalk Environment
+In the Elastic Beanstalk dashboard, go to your application.
 
-This page serves as a reference for deploying infrastructure with **CloudFormation**. 🚀
+Click Actions > Terminate Environment.
 
+Conclusion
+This setup guide covers the manual process of configuring Elastic Beanstalk, RDS, and connecting them to run your web application. You’ve also learned how to create a database, manage tables, and test the connection between the two services.
