@@ -1,7 +1,7 @@
 
 ## Overview
 This document outlines the complete infrastructure setup and deployment of a recipe-sharing web application using AWS services, based on Chapter 3 of the book. The solution implements a fully functional production-ready environment using EC2, ALB, S3, CloudFront, DynamoDB, Route 53, ACM, and CloudFormation. HTTPS is enabled with a custom domain and SSL certificate.
-![Diagram](https://github.com/BabakRaeisi/DevOpsTraining/issues/3#issue-2991114848)
+[diagram](https://github.com/BabakRaeisi/DevOpsTraining/issues/3#issue-2991114848)
 ---
 
 ## Part 1 – Domain and DNS Configuration
