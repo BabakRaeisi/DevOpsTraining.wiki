@@ -1,5 +1,5 @@
 
-## 🎯 Project Goal
+##  Project Goal
 
 The goal of this project is to build a serverless, scalable, and cost-efficient web application that allows users to share and browse cooking recipes. The application is structured around two main user roles:
 
@@ -23,7 +23,7 @@ The goal is to use **only serverless AWS services** to reduce infrastructure mai
 
 ---
 
-## 🧩 AWS Services Used
+##  AWS Services Used
 
 - **S3**: static hosting for frontend  
 - **CloudFront**: CDN + HTTPS for serving frontend  
@@ -36,7 +36,7 @@ The goal is to use **only serverless AWS services** to reduce infrastructure mai
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ServerlessRecipeApp/
@@ -52,9 +52,9 @@ ServerlessRecipeApp/
 
 ---
 
-## ☁️ CloudFormation Template Overview
+##  CloudFormation Template Overview
 
-### 🔧 Template:
+###  Template:
 ```
 platform/serverless-infra.yaml
 ```
@@ -78,9 +78,9 @@ platform/serverless-infra.yaml
 
 ---
 
-## 🛠 Deployment Instructions
+##  Deployment Instructions
 
-### ✅ Step 1 – Deploy CloudFormation Stack
+### Step 1 – Deploy CloudFormation Stack
 
 Upload `serverless-infra.yaml` to CloudFormation.
 
@@ -97,7 +97,7 @@ Wait for `CREATE_COMPLETE`.
 
 ---
 
-### ✅ Step 2 – Configure Frontend
+###  Step 2 – Configure Frontend
 
 Copy these values from the CloudFormation **Outputs** tab:
 
@@ -116,7 +116,7 @@ export const CONFIG_API_URL = "<HttpApiEndpoint>"
 
 ---
 
-### ✅ Step 3 – Build Frontend
+###  Step 3 – Build Frontend
 
 ```bash
 cd frontend
@@ -128,7 +128,7 @@ Output appears in `dist/`
 
 ---
 
-### ✅ Step 4 – Upload to S3
+###  Step 4 – Upload to S3
 
 Upload the contents of the `dist/` folder to the S3 bucket provisioned (starts with `frontend-chapter-4-`).
 
@@ -141,7 +141,7 @@ assets/
 
 ---
 
-### ✅ Step 5 – Open the Application
+###  Step 5 – Open the Application
 
 Access your app via the CloudFront URL:
 
@@ -154,7 +154,7 @@ Change password, verify email, and proceed.
 
 ---
 
-## 🧪 API Routes
+##  API Routes
 
 | Method | Path                      | Description                    |
 |--------|---------------------------|--------------------------------|
@@ -167,7 +167,7 @@ Change password, verify email, and proceed.
 
 ---
 
-## 📤 Outputs
+##  Outputs
 
 ```
 HttpApiEndpoint             → Main API URL
@@ -179,7 +179,7 @@ CloudFrontDistributionUrl  → Public HTTPS frontend URL
 
 ---
 
-## 📝 Notes
+##  Notes
 
 - All backend logic is implemented as inline Python Lambda functions
 - DynamoDB table name is hardcoded: `recipes`
