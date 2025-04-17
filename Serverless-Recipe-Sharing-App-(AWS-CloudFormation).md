@@ -1,5 +1,6 @@
+ 
 
-##  Project Goal
+## Project Goal
 
 The goal of this project is to build a serverless, scalable, and cost-efficient web application that allows users to share and browse cooking recipes. The application is structured around two main user roles:
 
@@ -14,29 +15,29 @@ The frontend is built with React and hosted on a private S3 bucket, served secur
 
 By leveraging serverless AWS components, the architecture supports automatic scaling and minimizes operational overhead, following a pay-as-you-go model.
 
-Build a **fully serverless web application** for sharing recipes that supports two user roles:
+Build a fully serverless web application for sharing recipes that supports two user roles:
 
 - **Admin**: can log in, create, delete, and manage recipes.
 - **User**: can browse public recipes and like them.
 
-The goal is to use **only serverless AWS services** to reduce infrastructure maintenance, allow auto-scaling, and minimize costs through a pay-per-use model.
+The goal is to use only serverless AWS services to reduce infrastructure maintenance, allow auto-scaling, and minimize costs through a pay-per-use model.
 
 ---
 
-##  AWS Services Used
+## AWS Services Used
 
-- **S3**: static hosting for frontend  
-- **CloudFront**: CDN + HTTPS for serving frontend  
-- **DynamoDB**: NoSQL database to store recipes  
-- **API Gateway (HTTP API)**: REST API endpoints  
-- **Lambda**: backend logic for all routes  
-- **Cognito**: authentication for admin access  
-- **IAM**: roles and permissions for Lambda  
+- **S3**: static hosting for frontend
+- **CloudFront**: CDN + HTTPS for serving frontend
+- **DynamoDB**: NoSQL database to store recipes
+- **API Gateway (HTTP API)**: REST API endpoints
+- **Lambda**: backend logic for all routes
+- **Cognito**: authentication for admin access
+- **IAM**: roles and permissions for Lambda
 - **CloudFormation**: infrastructure as code for provisioning everything
 
 ---
 
-##  Project Structure
+## Project Structure
 
 ```
 ServerlessRecipeApp/
@@ -52,9 +53,35 @@ ServerlessRecipeApp/
 
 ---
 
-##  CloudFormation Template Overview
+## CloudFormation Template Overview
 
-###  Template:
+This CloudFormation template is responsible for provisioning and connecting all serverless components needed for the recipe sharing application. It handles:
+
+- **Frontend Delivery**: 
+  - Creates an S3 bucket to host the frontend files privately.
+  - Sets up a CloudFront distribution with HTTPS, pointing to the S3 bucket as origin.
+
+- **Data Layer**:
+  - Provisions a DynamoDB table called `recipes` to store all recipe data with attributes for id, title, ingredients, steps, and likes.
+
+- **Authentication**:
+  - Creates a Cognito User Pool to manage authentication.
+  - Defines a User Pool Client for the frontend to interact with the pool.
+  - Creates a predefined admin user and sends a temporary password via email.
+
+- **API and Compute Layer**:
+  - Deploys an HTTP-based API Gateway.
+  - Configures a JWT authorizer using Cognito for protected routes.
+  - Creates six AWS Lambda functions, each responsible for handling a specific API route: health check, auth token test, list recipes, create recipe, delete recipe, and like a recipe.
+  - Each Lambda function is granted permissions only to the operations it needs via dedicated IAM roles (read, write, update, delete).
+
+- **Routing and Integration**:
+  - Adds individual routes in API Gateway for each endpoint.
+  - Binds each route to its respective Lambda function via proxy integrations.
+
+---
+
+### Template:
 ```
 platform/serverless-infra.yaml
 ```
@@ -78,7 +105,7 @@ platform/serverless-infra.yaml
 
 ---
 
-##  Deployment Instructions
+## Deployment Instructions
 
 ### Step 1 – Deploy CloudFormation Stack
 
@@ -97,9 +124,9 @@ Wait for `CREATE_COMPLETE`.
 
 ---
 
-###  Step 2 – Configure Frontend
+### Step 2 – Configure Frontend
 
-Copy these values from the CloudFormation **Outputs** tab:
+Copy these values from the CloudFormation Outputs tab:
 
 ```ts
 // src/configs/aws-exports.ts
@@ -116,7 +143,7 @@ export const CONFIG_API_URL = "<HttpApiEndpoint>"
 
 ---
 
-###  Step 3 – Build Frontend
+### Step 3 – Build Frontend
 
 ```bash
 cd frontend
@@ -128,7 +155,7 @@ Output appears in `dist/`
 
 ---
 
-###  Step 4 – Upload to S3
+### Step 4 – Upload to S3
 
 Upload the contents of the `dist/` folder to the S3 bucket provisioned (starts with `frontend-chapter-4-`).
 
@@ -141,7 +168,7 @@ assets/
 
 ---
 
-###  Step 5 – Open the Application
+### Step 5 – Open the Application
 
 Access your app via the CloudFront URL:
 
@@ -149,12 +176,12 @@ Access your app via the CloudFront URL:
 https://your-cloudfront-domain.cloudfront.net
 ```
 
-Go to `/admin`, login using credentials sent via email (temporary password).  
+Go to `/admin`, login using credentials sent via email (temporary password).
 Change password, verify email, and proceed.
 
 ---
 
-##  API Routes
+## API Routes
 
 | Method | Path                      | Description                    |
 |--------|---------------------------|--------------------------------|
@@ -167,7 +194,7 @@ Change password, verify email, and proceed.
 
 ---
 
-##  Outputs
+## Outputs
 
 ```
 HttpApiEndpoint             → Main API URL
@@ -179,7 +206,7 @@ CloudFrontDistributionUrl  → Public HTTPS frontend URL
 
 ---
 
-##  Notes
+## Notes
 
 - All backend logic is implemented as inline Python Lambda functions
 - DynamoDB table name is hardcoded: `recipes`
@@ -190,4 +217,4 @@ CloudFrontDistributionUrl  → Public HTTPS frontend URL
 
 ---
 
-📌 For custom domain & SSL setup, refer to `wiki/custom-domain.md`
+For custom domain & SSL setup, refer to `wiki/custom-domain.md`
