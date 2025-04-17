@@ -2,7 +2,7 @@
 
 ## Project Goal
  [Project Repo is here](https://github.com/BabakRaeisi/ServerlessRecipeApp.git)
-The goal of this project is to build a serverless, scalable, and cost-efficient web application that allows users to share and browse cooking recipes. The application is structured around two main user roles:
+.The goal of this project is to build a serverless, scalable, and cost-efficient web application that allows users to share and browse cooking recipes. The application is structured around two main user roles:
 
 - **Admin**: Has access to an authentication-protected panel where they can create new recipes, delete existing ones, and manage the content.
 - **User**: Can visit the public site, browse recipes, and like them to indicate preference.
