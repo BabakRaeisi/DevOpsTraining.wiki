@@ -101,22 +101,6 @@ HTTP/2 200
 ### 5.3 DynamoDB
 - Verified saved items in `recipes` table via DynamoDB → Explore Items
 
----
-
-## Part 6 – Cleanup (Optional if moving to Chapter 4)
-
-### 6.1 Empty S3 Bucket
-- Emptied contents of `frontend-chapter-3-xxxxx`
-
-### 6.2 Delete CloudFormation Stack
-- Deleted full infrastructure via AWS CloudFormation console
-
-### 6.3 Remove SSL Certificates (Optional)
-- Deleted certificate from ACM (if no longer needed)
-
-### 6.4 DNS Cleanup (Optional)
-- Deleted subdomain `api.babakraeisi.dev` record
-- Optionally deleted entire hosted zone if moving DNS away from Route 53
 
 ---
 
