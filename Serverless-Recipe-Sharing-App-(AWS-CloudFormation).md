@@ -217,4 +217,4 @@ CloudFrontDistributionUrl  → Public HTTPS frontend URL
 
 ---
 
-For custom domain & SSL setup, refer to `wiki/custom-domain.md`
+For custom domain & SSL setup, refer to [this Link](https://github.com/BabakRaeisi/DevOpsTraining/wiki/Custom-domain-set-up-for-AWS-website)
