@@ -1,50 +1,89 @@
-# 1. Cloning the Repository
+# Docker Guide – Getting Started Todo App
+
+## 📖 Overview
+The **Getting Started Todo App** demonstrates how to run a multi-container application using Docker and Docker Compose.  
+This guide walks you through cloning, running, building, stopping, and managing containers, as well as common Docker commands.
+
+---
+
+## 🚀 Getting Started
+
+### 1️⃣ Clone the Repository
+```sh
 git clone https://github.com/docker/getting-started-todo-app
 cd getting-started-todo-app
+### 2️⃣ Start the Application
+Run the app with Docker Compose:
 
-# 2. Starting the Application
+sh
+Copy code
 docker compose watch
+Verify running containers:
 
-# Verify running containers
+sh
+Copy code
 docker ps
+### 3️⃣ Build and Push a Custom Image
+Build your own Docker image and push it to Docker Hub:
 
-# 3. Building and Pushing a Custom Image
+sh
+Copy code
 docker build -t babakraeisi/babakraeisi-getting-started-todo-app .
 docker push babakraeisi/babakraeisi-getting-started-todo-app
-
-# 4. Stopping the Application (Compose Method)
+🛑 Stopping the Application
+### 4️⃣ Stop the Application with Docker Compose
+sh
+Copy code
 docker compose down
-# Add --volumes if you want to remove volumes as well
+Include volumes if needed:
+
+sh
+Copy code
 docker compose down --volumes
-
-# 5. Stop All Running Containers
+### 5️⃣ Stop All Running Containers
+sh
+Copy code
 docker stop $(docker ps -q)
-
-# 6. Stop and Remove All Containers
+### 6️⃣ Stop and Remove All Containers
+sh
+Copy code
 docker rm -f $(docker ps -aq)
-
-# 7. Stop a Specific Container
+### 7️⃣ Stop a Specific Container
+sh
+Copy code
 docker stop <container_id_or_name>
-# Example:
+Example:
+
+sh
+Copy code
 docker stop getting-started-todo-app-backend-1
-
-# 8. Kill Containers Immediately (Not Graceful)
+### 8️⃣ Kill Containers Immediately
+sh
+Copy code
 docker kill $(docker ps -q)
-
-# 9. Pause Containers
+### 9️⃣ Pause Containers
+sh
+Copy code
 docker pause <container_id_or_name>
-
-# 10. Unpause Containers
+### 🔟 Unpause Containers
+sh
+Copy code
 docker unpause <container_id_or_name>
+🔹 Useful Docker Commands
+List running containers:
 
-# 11. Useful Docker Commands
-# List running containers
+sh
+Copy code
 docker ps
+List all containers (including stopped):
 
-# List all containers (including stopped)
+sh
+Copy code
 docker ps -a
+List images:
 
-# List images
+sh
+Copy code
 docker images
-
-# Reminder: `docker ls` is not valid. Use `docker ps` or `docker images`.
+⚠️ Reminder:
+docker ls is not valid. Use docker ps or docker images.
