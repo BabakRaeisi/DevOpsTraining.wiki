@@ -172,5 +172,5 @@ docker pull $GCP_REGION-docker.pkg.dev/$GCP_PROJECT/$REPO/todo-app:latest
 
 ✅ This is one **single markdown file** — paste into `README.md` and GitHub will render all headings, code blocks, and notes correctly.  
 
-Do you want me to also add a **Table of Contents** at the top with anchor links to each registry section?
+ 
 ```
