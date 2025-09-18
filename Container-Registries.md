@@ -30,14 +30,14 @@ It also covers **cost considerations** and gives you working command examples.
 echo $GHCR_TOKEN | docker login ghcr.io -u <your_github_username> --password-stdin
 Your PAT (Personal Access Token) must have write:packages to push and read:packages to pull.
 
-2️⃣ Tag & Push
+### 2️⃣ Tag & Push
 sh
 Copy code
 IMAGE=todo-app:latest
 OWNER=<your_github_username_or_org>
 docker tag $IMAGE ghcr.io/$OWNER/todo-app:latest
 docker push ghcr.io/$OWNER/todo-app:latest
-3️⃣ Pull
+### 3️⃣ Pull
 sh
 Copy code
 docker pull ghcr.io/$OWNER/todo-app:latest
