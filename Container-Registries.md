@@ -1,8 +1,4 @@
-Perfect 👍 — here’s the **complete `README.md` markdown file** in one piece, no breaking out, so you can copy-paste straight into GitHub and it will render exactly like a professional guide.
 
----
-
-````markdown
 # Container Registries Guide (GitHub, AWS, Azure, Google)
 
 ## 📖 Overview
@@ -168,9 +164,7 @@ docker pull $GCP_REGION-docker.pkg.dev/$GCP_PROJECT/$REPO/todo-app:latest
 
 ```
 
----
 
-✅ This is one **single markdown file** — paste into `README.md` and GitHub will render all headings, code blocks, and notes correctly.  
 
  
-```
+
